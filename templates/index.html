@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Password Security Analyzer</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>🔐 Password Analyzer</h2>
+
+    <a href="/">Home</a>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+
+</nav>
+
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Password Strength Analyzer</h1>
+
+        <form method="POST">
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <button type="submit">
+
+                Analyze Password
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    {% if result %}
+
+    <div class="card">
+
+        <h2>
+            Strength: {{ result.strength }}
+        </h2>
+
+        <p>
+            Score: {{ result.score }}/5
+        </p>
+
+        <p>
+            Estimated Entropy:
+            {{ result.entropy }} bits
+        </p>
+
+
+        {% if result.suggestions %}
+
+        <h3>Suggestions:</h3>
+
+        <ul>
+
+            {% for suggestion in result.suggestions %}
+
+            <li>
+                {{ suggestion }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+        {% else %}
+
+        <p>
+            🎉 Your password meets all basic checks.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
